@@ -1,0 +1,76 @@
+import 'package:go_router/go_router.dart';
+import 'package:eventcrew/app/shell/main_shell.dart';
+import 'package:eventcrew/features/home/presentation/screens/home_screen.dart';
+import 'package:eventcrew/features/events/presentation/screens/events_screen.dart';
+import 'package:eventcrew/features/workers/presentation/screens/workers_screen.dart';
+import 'package:eventcrew/features/agenda/presentation/screens/agenda_screen.dart';
+import 'package:eventcrew/features/company/presentation/screens/company_screen.dart';
+
+class AppRouter {
+  AppRouter._();
+
+  static final GoRouter router = GoRouter(
+    initialLocation: '/',
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return MainShell(
+            navigationShell: navigationShell,
+          );
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                name: 'home',
+                builder: (context, state) =>
+                const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/events',
+                name: 'events',
+                builder: (context, state) =>
+                const EventsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/workers',
+                name: 'workers',
+                builder: (context, state) =>
+                const WorkersScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/agenda',
+                name: 'agenda',
+                builder: (context, state) =>
+                const AgendaScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/company',
+                name: 'company',
+                builder: (context, state) =>
+                const CompanyScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+}
