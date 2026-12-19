@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:eventcrew/app/theme/app_theme.dart';
 import 'package:eventcrew/features/home/presentation/screens/home_screen.dart';
 
 class EventCrewApp extends StatelessWidget {
@@ -9,11 +10,9 @@ class EventCrewApp extends StatelessWidget {
     return MaterialApp(
       title: 'EventCrew',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-        ),
-      ),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
       home: const HomeScreen(),
     );
   }
