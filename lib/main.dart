@@ -3,9 +3,5 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eventcrew/app/app.dart';
 
 void main() {
-  runApp(
-    const ProviderScope(
-      child: EventCrewApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: EventCrewApp()));
 }

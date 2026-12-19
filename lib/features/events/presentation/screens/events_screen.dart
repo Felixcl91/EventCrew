@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:eventcrew/core/widgets/empty_state.dart';
 
 class EventsScreen extends StatelessWidget {
   const EventsScreen({super.key});
@@ -7,10 +8,15 @@ class EventsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Eventos'),
+        title: const Text(
+          'Eventos',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
-      body: const Center(
-        child: Text('Listado de eventos'),
+      body: const EmptyState(
+        icon: Icons.event_outlined,
+        title: 'No hay eventos',
+        description: 'Aquí podrás organizar y consultar todos tus montajes.',
       ),
     );
   }

@@ -4,10 +4,7 @@ import 'package:go_router/go_router.dart';
 class MainShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
-  const MainShell({
-    super.key,
-    required this.navigationShell,
-  });
+  const MainShell({super.key, required this.navigationShell});
 
   @override
   Widget build(BuildContext context) {
@@ -18,8 +15,7 @@ class MainShell extends StatelessWidget {
         onDestinationSelected: (index) {
           navigationShell.goBranch(
             index,
-            initialLocation:
-            index == navigationShell.currentIndex,
+            initialLocation: index == navigationShell.currentIndex,
           );
         },
         destinations: const [

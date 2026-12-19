@@ -14,9 +14,7 @@ class AppRouter {
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return MainShell(
-            navigationShell: navigationShell,
-          );
+          return MainShell(navigationShell: navigationShell);
         },
         branches: [
           StatefulShellBranch(
@@ -24,8 +22,7 @@ class AppRouter {
               GoRoute(
                 path: '/',
                 name: 'home',
-                builder: (context, state) =>
-                const HomeScreen(),
+                builder: (context, state) => const HomeScreen(),
               ),
             ],
           ),
@@ -34,8 +31,7 @@ class AppRouter {
               GoRoute(
                 path: '/events',
                 name: 'events',
-                builder: (context, state) =>
-                const EventsScreen(),
+                builder: (context, state) => const EventsScreen(),
               ),
             ],
           ),
@@ -44,8 +40,7 @@ class AppRouter {
               GoRoute(
                 path: '/workers',
                 name: 'workers',
-                builder: (context, state) =>
-                const WorkersScreen(),
+                builder: (context, state) => const WorkersScreen(),
               ),
             ],
           ),
@@ -54,8 +49,7 @@ class AppRouter {
               GoRoute(
                 path: '/agenda',
                 name: 'agenda',
-                builder: (context, state) =>
-                const AgendaScreen(),
+                builder: (context, state) => const AgendaScreen(),
               ),
             ],
           ),
@@ -64,8 +58,7 @@ class AppRouter {
               GoRoute(
                 path: '/company',
                 name: 'company',
-                builder: (context, state) =>
-                const CompanyScreen(),
+                builder: (context, state) => const CompanyScreen(),
               ),
             ],
           ),

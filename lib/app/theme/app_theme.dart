@@ -4,13 +4,9 @@ import 'package:eventcrew/app/theme/app_colors.dart';
 class AppTheme {
   AppTheme._();
 
-  static final ThemeData light = _buildTheme(
-    Brightness.light,
-  );
+  static final ThemeData light = _buildTheme(Brightness.light);
 
-  static final ThemeData dark = _buildTheme(
-    Brightness.dark,
-  );
+  static final ThemeData dark = _buildTheme(Brightness.dark);
 
   static ThemeData _buildTheme(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
@@ -18,12 +14,8 @@ class AppTheme {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: AppColors.primary,
       brightness: brightness,
-      surface: isDark
-          ? AppColors.darkSurface
-          : AppColors.lightSurface,
-      onSurface: isDark
-          ? AppColors.darkText
-          : AppColors.lightText,
+      surface: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+      onSurface: isDark ? AppColors.darkText : AppColors.lightText,
     );
 
     return ThemeData(
@@ -44,9 +36,7 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: colorScheme.surface,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -57,9 +47,7 @@ class AppTheme {
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
   }
