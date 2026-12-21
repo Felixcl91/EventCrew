@@ -5,6 +5,9 @@ import 'package:eventcrew/features/events/presentation/screens/events_screen.dar
 import 'package:eventcrew/features/workers/presentation/screens/workers_screen.dart';
 import 'package:eventcrew/features/agenda/presentation/screens/agenda_screen.dart';
 import 'package:eventcrew/features/company/presentation/screens/company_screen.dart';
+import 'package:eventcrew/features/workers/presentation/screens/worker_form_screen.dart';
+import 'package:eventcrew/features/workers/domain/entities/worker.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppRouter {
   AppRouter._();
@@ -63,6 +66,26 @@ class AppRouter {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/workers/new',
+        name: 'worker_create',
+        builder: (context, state) => const WorkerFormScreen(),
+      ),
+      GoRoute(
+        path: '/workers/edit',
+        name: 'worker_edit',
+        builder: (context, state) {
+          final worker = state.extra;
+
+          if (worker is! Worker) {
+            return const Scaffold(
+              body: Center(child: Text('Trabajador no disponible')),
+            );
+          }
+
+          return WorkerFormScreen(worker: worker);
+        },
       ),
     ],
   );

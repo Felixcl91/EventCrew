@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eventcrew/app/app.dart';
 import 'package:eventcrew/app/router/app_router.dart';
 import 'package:eventcrew/features/home/presentation/widgets/stat_card.dart';
+import 'package:eventcrew/features/workers/domain/entities/worker.dart';
+import 'package:eventcrew/features/workers/presentation/providers/worker_providers.dart';
 
 void main() {
   setUp(() {
@@ -10,7 +12,16 @@ void main() {
   });
 
   testWidgets('Home screen displays dashboard', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: EventCrewApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          workersProvider.overrideWith(
+            (ref) => Stream<List<Worker>>.value(const <Worker>[]),
+          ),
+        ],
+        child: const EventCrewApp(),
+      ),
+    );
 
     await tester.pumpAndSettle();
 
@@ -22,7 +33,16 @@ void main() {
   });
 
   testWidgets('Navigation between main screens works', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: EventCrewApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          workersProvider.overrideWith(
+            (ref) => Stream<List<Worker>>.value(const <Worker>[]),
+          ),
+        ],
+        child: const EventCrewApp(),
+      ),
+    );
 
     await tester.pumpAndSettle();
 
@@ -58,7 +78,16 @@ void main() {
   });
 
   testWidgets('View events button opens events screen', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: EventCrewApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          workersProvider.overrideWith(
+            (ref) => Stream<List<Worker>>.value(const <Worker>[]),
+          ),
+        ],
+        child: const EventCrewApp(),
+      ),
+    );
 
     await tester.pumpAndSettle();
 
