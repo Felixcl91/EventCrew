@@ -10,6 +10,16 @@ Built with Flutter and Dart, the application follows a feature-first architectur
 
 EventCrew is under active development. The current version focuses on event management, worker management, and local data persistence.
 
+## Download
+
+Try EventCrew on your Android device.
+
+[![Download APK](https://img.shields.io/badge/Download-APK-2563EB?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Felixcl91/EventCrew/releases/download/v0.1.0/EventCrew-v0.1.0.apk)
+
+[View release notes](https://github.com/Felixcl91/EventCrew/releases/tag/v0.1.0)
+
+This version is an early development preview for portfolio purposes.
+
 ## Features
 
 ### Event Management
