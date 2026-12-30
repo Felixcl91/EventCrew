@@ -44,10 +44,7 @@ class WorkerActions extends AsyncNotifier<void> {
     });
   }
 
-  Future<void> updateWorker(
-      int id,
-      WorkerInput input,
-      ) async {
+  Future<void> updateWorker(int id, WorkerInput input) async {
     if (state.isLoading) return;
 
     state = const AsyncLoading();
@@ -55,10 +52,7 @@ class WorkerActions extends AsyncNotifier<void> {
     state = await AsyncValue.guard(() async {
       final repository = ref.read(workerRepositoryProvider);
 
-      final updated = await repository.updateWorker(
-        id,
-        input,
-      );
+      final updated = await repository.updateWorker(id, input);
 
       if (!updated) {
         throw StateError('Worker not found');

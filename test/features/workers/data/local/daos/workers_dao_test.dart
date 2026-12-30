@@ -57,24 +57,14 @@ void main() {
 
   test('Returns workers ordered by first and last name', () async {
     await insertTestWorker(firstName: 'Marcos');
-    await insertTestWorker(
-      firstName: 'Ana',
-      lastName: 'Lopez',
-    );
-    await insertTestWorker(
-      firstName: 'Ana',
-      lastName: 'Garcia',
-    );
+    await insertTestWorker(firstName: 'Ana', lastName: 'Lopez');
+    await insertTestWorker(firstName: 'Ana', lastName: 'Garcia');
 
     final workers = await dao.getAllWorkers();
 
     expect(
       workers.map((worker) => '${worker.firstName} ${worker.lastName}'),
-      orderedEquals([
-        'Ana Garcia',
-        'Ana Lopez',
-        'Marcos Garcia',
-      ]),
+      orderedEquals(['Ana Garcia', 'Ana Lopez', 'Marcos Garcia']),
     );
   });
 
@@ -83,10 +73,7 @@ void main() {
     final worker = (await dao.getWorkerById(id))!;
 
     final result = await dao.updateWorker(
-      worker.copyWith(
-        firstName: 'Mario',
-        phone: '611111111',
-      ),
+      worker.copyWith(firstName: 'Mario', phone: '611111111'),
     );
 
     final updatedWorker = await dao.getWorkerById(id);
@@ -116,7 +103,7 @@ void main() {
           hasLength(1),
           everyElement(
             isA<WorkerData>().having(
-                  (worker) => worker.firstName,
+              (worker) => worker.firstName,
               'firstName',
               'Marcos',
             ),

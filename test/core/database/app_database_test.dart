@@ -20,13 +20,15 @@ void main() {
   });
 
   test('Worker can be inserted and retrieved', () async {
-    final id = await database.into(database.workers).insert(
-      WorkersCompanion.insert(
-        firstName: 'Marcos',
-        lastName: 'Garcia',
-        phone: '600000000',
-      ),
-    );
+    final id = await database
+        .into(database.workers)
+        .insert(
+          WorkersCompanion.insert(
+            firstName: 'Marcos',
+            lastName: 'Garcia',
+            phone: '600000000',
+          ),
+        );
 
     final workers = await database.select(database.workers).get();
 

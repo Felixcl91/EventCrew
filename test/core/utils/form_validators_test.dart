@@ -144,4 +144,90 @@ void main() {
       );
     });
   });
+
+  group('FormValidators.optionalPhone', () {
+    test('accepts null', () {
+      expect(FormValidators.optionalPhone(null), isNull);
+    });
+
+    test('accepts an empty string', () {
+      expect(FormValidators.optionalPhone(''), isNull);
+    });
+
+    test('accepts whitespace', () {
+      expect(FormValidators.optionalPhone('   '), isNull);
+    });
+
+    test('accepts a valid phone number', () {
+      expect(FormValidators.optionalPhone('600123456'), isNull);
+    });
+
+    test('accepts an international phone number', () {
+      expect(FormValidators.optionalPhone('+34 600 123 456'), isNull);
+    });
+
+    test('rejects an invalid phone number', () {
+      expect(
+        FormValidators.optionalPhone('abc123'),
+        'Introduce un teléfono válido',
+      );
+    });
+  });
+
+  group('FormValidators.positiveInteger', () {
+    test('rejects null', () {
+      expect(FormValidators.positiveInteger(null), 'Este campo es obligatorio');
+    });
+
+    test('rejects an empty string', () {
+      expect(FormValidators.positiveInteger(''), 'Este campo es obligatorio');
+    });
+
+    test('rejects whitespace', () {
+      expect(
+        FormValidators.positiveInteger('   '),
+        'Este campo es obligatorio',
+      );
+    });
+
+    test('accepts a positive integer', () {
+      expect(FormValidators.positiveInteger('120'), isNull);
+    });
+
+    test('accepts the minimum positive integer', () {
+      expect(FormValidators.positiveInteger('1'), isNull);
+    });
+
+    test('accepts surrounding whitespace', () {
+      expect(FormValidators.positiveInteger(' 60 '), isNull);
+    });
+
+    test('rejects zero', () {
+      expect(
+        FormValidators.positiveInteger('0'),
+        'Introduce un número entero mayor que cero',
+      );
+    });
+
+    test('rejects negative numbers', () {
+      expect(
+        FormValidators.positiveInteger('-30'),
+        'Introduce un número entero mayor que cero',
+      );
+    });
+
+    test('rejects decimal numbers', () {
+      expect(
+        FormValidators.positiveInteger('1.5'),
+        'Introduce un número entero mayor que cero',
+      );
+    });
+
+    test('rejects non-numeric text', () {
+      expect(
+        FormValidators.positiveInteger('abc'),
+        'Introduce un número entero mayor que cero',
+      );
+    });
+  });
 }

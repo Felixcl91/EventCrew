@@ -8,6 +8,9 @@ import 'package:eventcrew/features/company/presentation/screens/company_screen.d
 import 'package:eventcrew/features/workers/presentation/screens/worker_form_screen.dart';
 import 'package:eventcrew/features/workers/domain/entities/worker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:eventcrew/features/events/presentation/screens/event_form_screen.dart';
+import 'package:eventcrew/features/events/presentation/screens/event_detail_screen.dart';
+import 'package:eventcrew/features/events/domain/entities/event_with_workers.dart';
 
 class AppRouter {
   AppRouter._();
@@ -85,6 +88,50 @@ class AppRouter {
           }
 
           return WorkerFormScreen(worker: worker);
+        },
+      ),
+      GoRoute(
+        path: '/events/new',
+        name: 'event_create',
+        builder: (context, state) => const EventFormScreen(),
+      ),
+
+      GoRoute(
+        path: '/events/edit',
+        name: 'event_edit',
+        builder: (context, state) {
+          final detail = state.extra;
+
+          if (detail is! EventWithWorkers) {
+            return Scaffold(
+              appBar: AppBar(title: const Text('Editar evento')),
+              body: const Center(child: Text('Evento no disponible')),
+            );
+          }
+
+          return EventFormScreen(
+            event: detail.event,
+            initialWorkerIds: detail.workers
+                .map((worker) => worker.id)
+                .toList(),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: '/events/:id',
+        name: 'event_detail',
+        builder: (context, state) {
+          final eventId = int.tryParse(state.pathParameters['id'] ?? '');
+
+          if (eventId == null || eventId <= 0) {
+            return Scaffold(
+              appBar: AppBar(title: const Text('Detalle del evento')),
+              body: const Center(child: Text('Evento no válido')),
+            );
+          }
+
+          return EventDetailScreen(eventId: eventId);
         },
       ),
     ],

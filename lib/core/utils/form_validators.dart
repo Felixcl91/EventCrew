@@ -58,4 +58,30 @@ class FormValidators {
 
     return null;
   }
+
+  static String? optionalPhone(String? value) {
+    final text = value?.trim() ?? '';
+
+    if (text.isEmpty) {
+      return null;
+    }
+
+    return phone(text);
+  }
+
+  static String? positiveInteger(String? value) {
+    final text = value?.trim() ?? '';
+
+    if (text.isEmpty) {
+      return 'Este campo es obligatorio';
+    }
+
+    final number = int.tryParse(text);
+
+    if (number == null || number <= 0) {
+      return 'Introduce un número entero mayor que cero';
+    }
+
+    return null;
+  }
 }

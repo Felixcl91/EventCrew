@@ -5,6 +5,7 @@ import 'package:eventcrew/app/router/app_router.dart';
 import 'package:eventcrew/features/home/presentation/widgets/stat_card.dart';
 import 'package:eventcrew/features/workers/domain/entities/worker.dart';
 import 'package:eventcrew/features/workers/presentation/providers/worker_providers.dart';
+import 'package:eventcrew/features/events/presentation/providers/event_providers.dart';
 
 void main() {
   setUp(() {
@@ -18,6 +19,7 @@ void main() {
           workersProvider.overrideWith(
             (ref) => Stream<List<Worker>>.value(const <Worker>[]),
           ),
+          eventsProvider.overrideWith((ref) => Stream.value([])),
         ],
         child: const EventCrewApp(),
       ),
@@ -39,6 +41,7 @@ void main() {
           workersProvider.overrideWith(
             (ref) => Stream<List<Worker>>.value(const <Worker>[]),
           ),
+          eventsProvider.overrideWith((ref) => Stream.value([])),
         ],
         child: const EventCrewApp(),
       ),
@@ -84,6 +87,7 @@ void main() {
           workersProvider.overrideWith(
             (ref) => Stream<List<Worker>>.value(const <Worker>[]),
           ),
+          eventsProvider.overrideWith((ref) => Stream.value([])),
         ],
         child: const EventCrewApp(),
       ),
